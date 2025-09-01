@@ -1,20 +1,15 @@
 package main
 
 import (
-	"bufio"
-	"bytes"
+	"encoding/json"
 	"fmt"
-	"math"
-	"math/rand"
 	"os"
-	"strconv"
+	"path/filepath"
+	"sort"
 	"strings"
-	"sync"
 	"time"
 
 	"github.com/hajimehoshi/oto/v2"
-	"github.com/spf13/pflag"
-	"github.com/spf13/viper"
 )
 
 const (
@@ -144,7 +139,9 @@ const (
 )
 
 type Config struct {
-	PatternFile string `mapstructure:"pattern_file"`
+	BasePatternDir string `json:"base_pattern_dir"`
+	Repeat         bool   `json:"repeat"`
+	Sort           string `json:"sort"`
 }
 
 type Command struct {
@@ -157,301 +154,229 @@ type Command struct {
 }
 
 func main() {
-	// Set up command line flags
-	pflag.StringP("pattern-file", "f", "", "Pattern file to load")
-	pflag.Parse()
+	args := os.Args[1:]
 
-	// Initialize Viper
-	viper.SetConfigName("config")
-	viper.SetConfigType("yaml")
-	viper.AddConfigPath(".")
-	viper.SetDefault("pattern_file", "")
-
-	// Bind command line flags
-	viper.BindPFlags(pflag.CommandLine)
-
-	// Set up environment variables
-	viper.SetEnvPrefix("TON")
-	viper.AutomaticEnv()
-
-	// Try to read config file
-	if err := viper.ReadInConfig(); err != nil {
-		fmt.Printf("Config file not found, using defaults: %v\n", err)
-	}
-
-	var config Config
-	if err := viper.Unmarshal(&config); err != nil {
-		fmt.Printf("Error unmarshaling config: %v\n", err)
+	if len(args) == 0 {
+		// Default behavior
+		defaultBehavior()
 		return
 	}
 
-	// If no pattern file specified in config, ask for input
-	filename := config.PatternFile
-	if filename == "" {
-		fmt.Print("Pattern-Datei eingeben: ")
-		fmt.Scanln(&filename)
+	switch args[0] {
+	case "--play":
+		if len(args) < 2 {
+			printHelp()
+			return
+		}
+		if _, err := os.Stat(args[1]); err == nil {
+			// It's a file path
+			playFile(args[1])
+		} else {
+			// It's a tone pattern string
+			playPattern(args[1])
+		}
+	case "--config":
+		if len(args) < 2 {
+			printHelp()
+			return
+		}
+		playWithConfig(args[1])
+	case "--test":
+		playTestSounds()
+	case "--help", "-h":
+		printHelp()
+	default:
+		printHelp()
+	}
+}
+
+func defaultBehavior() {
+	config, err := loadConfig("./config/ton/config.json")
+	if err != nil {
+		printHelp()
+		return
+	}
+
+	files, err := getToneFiles(config.BasePatternDir)
+	if err != nil || len(files) == 0 {
+		printHelp()
+		return
+	}
+
+	// Sort files if needed
+	if config.Sort == "asc" {
+		sort.Strings(files)
+	} else if config.Sort == "desc" {
+		sort.Sort(sort.Reverse(sort.StringSlice(files)))
 	}
 
 	ctx, ready, err := oto.NewContext(44100, 1, 2)
 	if err != nil {
-		panic(err)
+		fmt.Printf("Error initializing audio: %v\n", err)
+		return
 	}
 	<-ready
 
-	commands, err := parseToneFile(filename)
+	for {
+		for _, file := range files {
+			playToneFile(ctx, filepath.Join(config.BasePatternDir, file))
+		}
+		if !config.Repeat {
+			break
+		}
+	}
+}
+
+func playFile(filename string) {
+	ctx, ready, err := oto.NewContext(44100, 1, 2)
 	if err != nil {
-		fmt.Printf("Fehler: %v\n", err)
+		fmt.Printf("Error initializing audio: %v\n", err)
+		return
+	}
+	<-ready
+
+	playToneFile(ctx, filename)
+}
+
+func playPattern(pattern string) {
+	ctx, ready, err := oto.NewContext(44100, 1, 2)
+	if err != nil {
+		fmt.Printf("Error initializing audio: %v\n", err)
+		return
+	}
+	<-ready
+
+	commands, err := ParseToneCommands(pattern)
+	if err != nil {
+		fmt.Printf("Error parsing pattern: %v\n", err)
 		return
 	}
 
 	executeCommands(ctx, commands)
 }
 
-func parseToneFile(filename string) ([]Command, error) {
-	file, err := os.Open(filename)
+func playWithConfig(configPath string) {
+	config, err := loadConfig(configPath)
+	if err != nil {
+		fmt.Printf("Error loading config: %v\n", err)
+		return
+	}
+
+	files, err := getToneFiles(config.BasePatternDir)
+	if err != nil || len(files) == 0 {
+		fmt.Printf("No tone files found in %s\n", config.BasePatternDir)
+		return
+	}
+
+	// Sort files if needed
+	if config.Sort == "asc" {
+		sort.Strings(files)
+	} else if config.Sort == "desc" {
+		sort.Sort(sort.Reverse(sort.StringSlice(files)))
+	}
+
+	ctx, ready, err := oto.NewContext(44100, 1, 2)
+	if err != nil {
+		fmt.Printf("Error initializing audio: %v\n", err)
+		return
+	}
+	<-ready
+
+	for {
+		for _, file := range files {
+			playToneFile(ctx, filepath.Join(config.BasePatternDir, file))
+		}
+		if !config.Repeat {
+			break
+		}
+	}
+}
+
+func playTestSounds() {
+	ctx, ready, err := oto.NewContext(44100, 1, 2)
+	if err != nil {
+		fmt.Printf("Error initializing audio: %v\n", err)
+		return
+	}
+	<-ready
+
+	fmt.Println("Playing test sounds...")
+
+	// Play some short test sounds
+	playTone(ctx, 440, 200*time.Millisecond, Sine) // A4 sine wave
+	time.Sleep(100 * time.Millisecond)
+	playTone(ctx, 523, 200*time.Millisecond, Square) // C5 square wave
+	time.Sleep(100 * time.Millisecond)
+	playTone(ctx, 659, 200*time.Millisecond, Sawtooth) // E5 sawtooth wave
+	time.Sleep(100 * time.Millisecond)
+	playNoise(ctx, 200*time.Millisecond, 0.5) // Noise
+
+	fmt.Println("Test sounds complete.")
+}
+
+func loadConfig(configPath string) (*Config, error) {
+	file, err := os.Open(configPath)
 	if err != nil {
 		return nil, err
 	}
 	defer file.Close()
 
-	var content strings.Builder
-	scanner := bufio.NewScanner(file)
-	for scanner.Scan() {
-		content.WriteString(scanner.Text() + " ")
+	var config Config
+	if err := json.NewDecoder(file).Decode(&config); err != nil {
+		return nil, err
 	}
 
-	return parseToneCommands(content.String())
+	return &config, nil
 }
 
-func parseToneCommands(input string) ([]Command, error) {
-	tokens := strings.Fields(input)
-	var commands []Command
-
-	for i := 0; i < len(tokens); {
-		switch tokens[i] {
-		case "tone":
-			if i+2 >= len(tokens) {
-				return nil, fmt.Errorf("tone braucht 2 Parameter")
-			}
-			freq, err := parseFreq(tokens[i+1])
-			if err != nil {
-				return nil, err
-			}
-			duration, err := parseDuration(tokens[i+2])
-			if err != nil {
-				return nil, err
-			}
-			commands = append(commands, Command{Type: "tone", Freq: freq, Duration: duration, Wave: Sine})
-			i += 3
-
-		case "sine", "square", "sawtooth":
-			if i+2 >= len(tokens) {
-				return nil, fmt.Errorf("%s braucht 2 Parameter", tokens[i])
-			}
-			freq, err := parseFreq(tokens[i+1])
-			if err != nil {
-				return nil, err
-			}
-			duration, err := parseDuration(tokens[i+2])
-			if err != nil {
-				return nil, err
-			}
-			var wave WaveType
-			switch tokens[i] {
-			case "sine":
-				wave = Sine
-			case "square":
-				wave = Square
-			case "sawtooth":
-				wave = Sawtooth
-			}
-			commands = append(commands, Command{Type: "wave", Freq: freq, Duration: duration, Wave: wave})
-			i += 3
-
-		case "noise":
-			if i+1 >= len(tokens) {
-				return nil, fmt.Errorf("noise braucht 1 Parameter")
-			}
-			duration, err := parseDuration(tokens[i+1])
-			if err != nil {
-				return nil, err
-			}
-			commands = append(commands, Command{Type: "noise", Duration: duration})
-			i += 2
-
-		case "delay":
-			if i+1 >= len(tokens) {
-				return nil, fmt.Errorf("delay braucht 1 Parameter")
-			}
-			duration, err := parseDuration(tokens[i+1])
-			if err != nil {
-				return nil, err
-			}
-			commands = append(commands, Command{Type: "delay", Duration: duration})
-			i += 2
-
-		case "loop", "repeat":
-			if i+2 >= len(tokens) || tokens[i+2] != "{" {
-				return nil, fmt.Errorf("%s syntax: %s COUNT { ... }", tokens[i], tokens[i])
-			}
-			count, err := strconv.Atoi(tokens[i+1])
-			if err != nil {
-				return nil, err
-			}
-
-			loopCommands, newI, err := parseBlock(tokens, i+3)
-			if err != nil {
-				return nil, err
-			}
-
-			commands = append(commands, Command{Type: "repeat", Count: count, Commands: loopCommands})
-			i = newI
-
-		case "parallel":
-			if i+1 >= len(tokens) || tokens[i+1] != "{" {
-				return nil, fmt.Errorf("parallel syntax: parallel { ... }")
-			}
-
-			parallelCommands, newI, err := parseBlock(tokens, i+2)
-			if err != nil {
-				return nil, err
-			}
-
-			commands = append(commands, Command{Type: "parallel", Commands: parallelCommands})
-			i = newI
-
-		default:
-			i++
-		}
-	}
-
-	return commands, nil
-}
-
-func parseBlock(tokens []string, start int) ([]Command, int, error) {
-	braceCount := 1
-	end := start
-	for end < len(tokens) && braceCount > 0 {
-		if tokens[end] == "{" {
-			braceCount++
-		} else if tokens[end] == "}" {
-			braceCount--
-		}
-		end++
-	}
-
-	if braceCount > 0 {
-		return nil, 0, fmt.Errorf("schließende } fehlt")
-	}
-
-	blockContent := strings.Join(tokens[start:end-1], " ")
-	blockCommands, err := parseToneCommands(blockContent)
+func getToneFiles(dir string) ([]string, error) {
+	files, err := os.ReadDir(dir)
 	if err != nil {
-		return nil, 0, err
+		return nil, err
 	}
 
-	return blockCommands, end, nil
-}
-
-func parseFreq(s string) (float64, error) {
-	if freq, exists := noteMap[s]; exists {
-		return freq, nil
+	var toneFiles []string
+	for _, file := range files {
+		if strings.HasSuffix(file.Name(), ".tone") {
+			toneFiles = append(toneFiles, file.Name())
+		}
 	}
-	return strconv.ParseFloat(s, 64)
+
+	return toneFiles, nil
 }
 
-func parseDuration(s string) (time.Duration, error) {
-	s = strings.TrimSuffix(s, "ms")
-	ms, err := strconv.Atoi(s)
+func playToneFile(ctx *oto.Context, filename string) {
+	commands, err := ParseToneFile(filename)
 	if err != nil {
-		return 0, err
+		fmt.Printf("Error parsing file %s: %v\n", filename, err)
+		return
 	}
-	return time.Duration(ms) * time.Millisecond, nil
+
+	executeCommands(ctx, commands)
 }
 
-func executeCommands(ctx *oto.Context, commands []Command) {
-	for _, cmd := range commands {
-		switch cmd.Type {
-		case "tone":
-			playTone(ctx, cmd.Freq, cmd.Duration, Sine)
-		case "wave":
-			playTone(ctx, cmd.Freq, cmd.Duration, cmd.Wave)
-		case "noise":
-			playNoise(ctx, cmd.Duration)
-		case "delay":
-			time.Sleep(cmd.Duration)
-		case "repeat":
-			for i := 0; i < cmd.Count; i++ {
-				executeCommands(ctx, cmd.Commands)
-			}
-		case "parallel":
-			executeParallel(ctx, cmd.Commands)
-		}
-	}
-}
-
-func executeParallel(ctx *oto.Context, commands []Command) {
-	var wg sync.WaitGroup
-
-	for _, cmd := range commands {
-		wg.Add(1)
-		go func(c Command) {
-			defer wg.Done()
-			executeCommands(ctx, []Command{c})
-		}(cmd)
-	}
-
-	wg.Wait()
-}
-
-func playTone(ctx *oto.Context, frequency float64, duration time.Duration, wave WaveType) {
-	sampleRate := 44100
-	samples := int(float64(sampleRate) * duration.Seconds())
-	data := make([]byte, samples*2)
-
-	for i := 0; i < samples; i++ {
-		var sample float64
-		t := float64(i) / float64(sampleRate)
-
-		switch wave {
-		case Sine:
-			sample = math.Sin(2 * math.Pi * frequency * t)
-		case Square:
-			if math.Sin(2*math.Pi*frequency*t) > 0 {
-				sample = 1.0
-			} else {
-				sample = -1.0
-			}
-		case Sawtooth:
-			sample = 2 * (frequency*t - math.Floor(frequency*t+0.5))
-		}
-
-		value := int16(sample * 32767 * 0.15)
-		data[i*2] = byte(value)
-		data[i*2+1] = byte(value >> 8)
-	}
-
-	player := ctx.NewPlayer(bytes.NewReader(data))
-	player.Play()
-	time.Sleep(duration)
-	player.Close()
-}
-
-func playNoise(ctx *oto.Context, duration time.Duration) {
-	sampleRate := 44100
-	samples := int(float64(sampleRate) * duration.Seconds())
-	data := make([]byte, samples*2)
-
-	for i := 0; i < samples; i++ {
-		sample := rand.Float64()*2 - 1       // -1 bis 1
-		value := int16(sample * 32767 * 0.1) // Leiser für Rauschen
-
-		data[i*2] = byte(value)
-		data[i*2+1] = byte(value >> 8)
-	}
-
-	player := ctx.NewPlayer(bytes.NewReader(data))
-	player.Play()
-	time.Sleep(duration)
-	player.Close()
+func printHelp() {
+	fmt.Println("ton - Tone Generation Tool")
+	fmt.Println()
+	fmt.Println("Usage:")
+	fmt.Println("  ton                              - Play tones from default config (./config/ton/config.json)")
+	fmt.Println("  ton --play /path/to/file         - Play a specific tone file")
+	fmt.Println("  ton --play \"tone pattern here\"  - Play a tone pattern string")
+	fmt.Println("  ton --config /path/to/config     - Use specific config file")
+	fmt.Println("  ton --test                       - Play short test sounds")
+	fmt.Println("  ton --help                       - Show this help")
+	fmt.Println()
+	fmt.Println("Default behavior:")
+	fmt.Println("  If config file exists AND base pattern directory exists with .tone files,")
+	fmt.Println("  play them according to config settings.")
+	fmt.Println("  If no files or no config, print this help.")
+	fmt.Println()
+	fmt.Println("Config file format (JSON):")
+	fmt.Println("  {")
+	fmt.Println("    \"base_pattern_dir\": \"./pattern\",")
+	fmt.Println("    \"repeat\": false,")
+	fmt.Println("    \"sort\": \"no\"")
+	fmt.Println("  }")
+	fmt.Println()
+	fmt.Println("Tone patterns can be separated with ';' or line breaks.")
 }
