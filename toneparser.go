@@ -56,8 +56,17 @@ func ParseToneCommands(input string) ([]Command, error) {
 			if err != nil {
 				return nil, err
 			}
-			commands = append(commands, Command{Type: "tone", Freq: freq, Duration: duration, Wave: Sine})
-			i += 3
+			volume := 1.0 // default volume
+			nextIndex := i + 3
+			// Check for optional volume parameter
+			if i+3 < len(tokens) {
+				if v, err := strconv.ParseFloat(tokens[i+3], 64); err == nil && v >= 0 && v <= 1.0 {
+					volume = v
+					nextIndex = i + 4
+				}
+			}
+			commands = append(commands, Command{Type: "tone", Freq: freq, Duration: duration, Wave: Sine, Volume: volume})
+			i = nextIndex
 
 		case "sine", "square", "sawtooth":
 			if i+2 >= len(tokens) {
@@ -71,6 +80,15 @@ func ParseToneCommands(input string) ([]Command, error) {
 			if err != nil {
 				return nil, err
 			}
+			volume := 1.0 // default volume
+			nextIndex := i + 3
+			// Check for optional volume parameter
+			if i+3 < len(tokens) {
+				if v, err := strconv.ParseFloat(tokens[i+3], 64); err == nil && v >= 0 && v <= 1.0 {
+					volume = v
+					nextIndex = i + 4
+				}
+			}
 			var wave WaveType
 			switch tokens[i] {
 			case "sine":
@@ -80,8 +98,8 @@ func ParseToneCommands(input string) ([]Command, error) {
 			case "sawtooth":
 				wave = Sawtooth
 			}
-			commands = append(commands, Command{Type: "wave", Freq: freq, Duration: duration, Wave: wave})
-			i += 3
+			commands = append(commands, Command{Type: "wave", Freq: freq, Duration: duration, Wave: wave, Volume: volume})
+			i = nextIndex
 
 		case "noise":
 			if i+1 >= len(tokens) {
@@ -91,8 +109,17 @@ func ParseToneCommands(input string) ([]Command, error) {
 			if err != nil {
 				return nil, err
 			}
-			commands = append(commands, Command{Type: "noise", Duration: duration})
-			i += 2
+			volume := 1.0 // default volume
+			nextIndex := i + 2
+			// Check for optional volume parameter
+			if i+2 < len(tokens) {
+				if v, err := strconv.ParseFloat(tokens[i+2], 64); err == nil && v >= 0 && v <= 1.0 {
+					volume = v
+					nextIndex = i + 3
+				}
+			}
+			commands = append(commands, Command{Type: "noise", Duration: duration, Volume: volume})
+			i = nextIndex
 
 		case "delay":
 			if i+1 >= len(tokens) {
@@ -188,9 +215,9 @@ func executeCommands(ctx *oto.Context, commands []Command) {
 	for _, cmd := range commands {
 		switch cmd.Type {
 		case "tone":
-			playTone(ctx, cmd.Freq, cmd.Duration, Sine)
+			playTone(ctx, cmd.Freq, cmd.Duration, Sine, cmd.Volume)
 		case "wave":
-			playTone(ctx, cmd.Freq, cmd.Duration, cmd.Wave)
+			playTone(ctx, cmd.Freq, cmd.Duration, cmd.Wave, cmd.Volume)
 		case "noise":
 			playNoise(ctx, cmd.Duration, cmd.Volume)
 		case "delay":

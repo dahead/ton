@@ -151,6 +151,7 @@ type Command struct {
 	Count    int
 	Commands []Command
 	Wave     WaveType
+	Volume   float64
 }
 
 func main() {
@@ -303,11 +304,11 @@ func playTestSounds() {
 	fmt.Println("Playing test sounds...")
 
 	// Play some short test sounds
-	playTone(ctx, 440, 200*time.Millisecond, Sine) // A4 sine wave
+	playTone(ctx, 440, 200*time.Millisecond, Sine, 1.0) // A4 sine wave
 	time.Sleep(100 * time.Millisecond)
-	playTone(ctx, 523, 200*time.Millisecond, Square) // C5 square wave
+	playTone(ctx, 523, 200*time.Millisecond, Square, 1.0) // C5 square wave
 	time.Sleep(100 * time.Millisecond)
-	playTone(ctx, 659, 200*time.Millisecond, Sawtooth) // E5 sawtooth wave
+	playTone(ctx, 659, 200*time.Millisecond, Sawtooth, 1.0) // E5 sawtooth wave
 	time.Sleep(100 * time.Millisecond)
 	playNoise(ctx, 200*time.Millisecond, 0.5) // Noise
 
