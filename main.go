@@ -412,7 +412,7 @@ func printHelp() {
 	fmt.Println("Usage:")
 	fmt.Println("  ton                              - Play tones from default config (~/.config/ton/config.json)")
 	fmt.Println("  ton --play /path/to/file         - Play a specific tone file")
-	fmt.Println("  ton --play \"tone pattern here\"  - Play a tone pattern string")
+	fmt.Println("  ton --play \"tone pattern here\"   - Play a tone pattern string")
 	fmt.Println("  ton --config /path/to/config     - Use specific config file")
 	fmt.Println("  ton --test                       - Play short test sounds")
 	fmt.Println("  ton --help                       - Show this help")
