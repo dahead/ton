@@ -1,0 +1,41 @@
+# Demo 4: Parallel Execution
+# Shows parallel execution of multiple sounds simultaneously
+
+# Simple parallel tones
+parallel {
+    sine NOTE_C4 1000ms
+    sine NOTE_E4 1000ms
+    sine NOTE_G4 1000ms
+}
+
+delay 200ms
+
+# Parallel with different wave types
+parallel {
+    square NOTE_A3 800ms
+    sawtooth NOTE_C4 800ms
+    sine NOTE_E4 800ms
+}
+
+delay 300ms
+
+# Parallel with noise
+parallel {
+    sine NOTE_F4 600ms
+    noise 600ms
+}
+
+delay 200ms
+
+# Complex parallel structure
+parallel {
+    loop 4 {
+        sine NOTE_D4 200ms
+        delay 100ms
+    }
+    repeat 2 {
+        square NOTE_A4 400ms
+        delay 200ms
+    }
+    sawtooth NOTE_G3 1200ms
+}

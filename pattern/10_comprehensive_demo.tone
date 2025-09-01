@@ -1,0 +1,108 @@
+# Demo 10: Comprehensive Feature Showcase
+# Uses ALL parser features in one comprehensive demo
+
+# Opening: Basic waveforms with musical notes
+tone NOTE_C4 400ms
+sine NOTE_E4 400ms
+square NOTE_G4 400ms
+sawtooth NOTE_C5 400ms
+delay 500ms
+
+# Section 1: Loops with different wave types
+loop 3 {
+    sine NOTE_A3 200ms
+    square NOTE_C4 200ms
+    sawtooth NOTE_E4 200ms
+    delay 100ms
+}
+
+delay 300ms
+
+# Section 2: Parallel harmonies
+parallel {
+    tone NOTE_F4 1500ms
+    sine NOTE_A4 1500ms
+    square NOTE_C5 1500ms
+}
+
+delay 200ms
+
+# Section 3: Noise and rhythm
+repeat 4 {
+    noise 100ms
+    delay 150ms
+    tone NOTE_D4 200ms
+    delay 200ms
+}
+
+delay 400ms
+
+# Section 4: Complex nested structures
+repeat 2 {
+    parallel {
+        # Melody line
+        loop 4 {
+            sine NOTE_G4 150ms
+            tone NOTE_A4 150ms
+            square NOTE_B4 150ms
+            delay 100ms
+        }
+        
+        # Bass line
+        repeat 3 {
+            sawtooth NOTE_C3 500ms
+            delay 100ms
+        }
+        
+        # Percussion
+        loop 12 {
+            noise 50ms
+            delay 125ms
+        }
+    }
+    
+    delay 300ms
+}
+
+# Section 5: Raw frequencies and scientific values
+sine 440.0 300ms    # A4
+square 587.33 300ms # D5
+sawtooth 1108.73 200ms # C#6
+delay 200ms
+
+# Section 6: Extreme values demonstration
+parallel {
+    sine 50 2000ms      # Very low
+    square 4000 1500ms  # Very high
+    noise 2000ms        # Background noise
+}
+
+delay 300ms
+
+# Section 7: Accelerating rhythm finale
+loop 5 {
+    tone NOTE_C6 200ms
+    delay 300ms
+}
+loop 5 {
+    tone NOTE_C6 150ms
+    delay 200ms
+}
+loop 5 {
+    tone NOTE_C6 100ms
+    delay 100ms
+}
+loop 10 {
+    tone NOTE_C6 50ms
+    delay 50ms
+}
+
+# Final chord
+parallel {
+    sine NOTE_C4 2000ms
+    sine NOTE_E4 2000ms
+    sine NOTE_G4 2000ms
+    square NOTE_C5 2000ms
+    sawtooth NOTE_E5 1800ms
+    noise 500ms
+}

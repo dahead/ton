@@ -1,0 +1,50 @@
+# Demo 7: Raw Frequencies and Precise Timing
+# Shows raw frequency values instead of musical notes
+
+# Pure frequencies in Hz
+sine 440 500ms    # A4
+delay 100ms
+square 880 500ms  # A5
+delay 100ms
+sawtooth 220 500ms # A3
+
+delay 300ms
+
+# Scientific frequencies
+tone 261.63 400ms  # C4
+tone 293.66 400ms  # D4
+tone 329.63 400ms  # E4
+tone 349.23 400ms  # F4
+tone 392.00 400ms  # G4
+tone 440.00 400ms  # A4
+tone 493.88 400ms  # B4
+tone 523.25 600ms  # C5
+
+delay 200ms
+
+# Microtonal frequencies
+loop 5 {
+    sine 444.5 200ms
+    sine 445.7 200ms
+    sine 447.2 200ms
+    delay 100ms
+}
+
+delay 300ms
+
+# Beat frequencies (close frequencies)
+parallel {
+    sine 440 3000ms
+    sine 443 3000ms
+}
+
+delay 500ms
+
+# Harmonic series
+sine 110 800ms    # Fundamental
+parallel {
+    sine 220 600ms   # 2nd harmonic
+    sine 330 600ms   # 3rd harmonic
+    sine 440 600ms   # 4th harmonic
+    sine 550 600ms   # 5th harmonic
+}

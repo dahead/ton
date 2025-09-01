@@ -1,0 +1,53 @@
+# Demo 5: Musical Sequences
+# Shows the classic tone command and musical note progressions
+
+# Simple melody using tone command
+tone NOTE_C4 300ms
+tone NOTE_D4 300ms
+tone NOTE_E4 300ms
+tone NOTE_F4 300ms
+tone NOTE_G4 300ms
+tone NOTE_A4 300ms
+tone NOTE_B4 300ms
+tone NOTE_C5 500ms
+
+delay 400ms
+
+# Arpeggio pattern
+repeat 2 {
+    tone NOTE_C4 200ms
+    tone NOTE_E4 200ms
+    tone NOTE_G4 200ms
+    tone NOTE_C5 200ms
+    delay 100ms
+}
+
+delay 300ms
+
+# Mixed with different octaves
+tone NOTE_C3 250ms
+tone NOTE_C4 250ms
+tone NOTE_C5 250ms
+tone NOTE_C6 250ms
+delay 200ms
+tone NOTE_C6 250ms
+tone NOTE_C5 250ms
+tone NOTE_C4 250ms
+tone NOTE_C3 250ms
+
+delay 400ms
+
+# Chromatic sequence
+tone NOTE_C4 150ms
+tone NOTE_CS4 150ms
+tone NOTE_D4 150ms
+tone NOTE_DS4 150ms
+tone NOTE_E4 150ms
+tone NOTE_F4 150ms
+tone NOTE_FS4 150ms
+tone NOTE_G4 150ms
+tone NOTE_GS4 150ms
+tone NOTE_A4 150ms
+tone NOTE_AS4 150ms
+tone NOTE_B4 150ms
+tone NOTE_C5 300ms

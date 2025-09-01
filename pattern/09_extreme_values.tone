@@ -1,0 +1,72 @@
+# Demo 9: Extreme Values and Edge Cases
+# Tests parser with extreme frequencies, durations, and counts
+
+# Very high frequencies
+sine 4000 100ms
+square 8000 100ms
+sawtooth 12000 100ms
+delay 200ms
+
+# Very low frequencies
+sine 20 300ms
+square 50 300ms
+sawtooth 30 300ms
+delay 200ms
+
+# Very short durations
+loop 20 {
+    noise 1ms
+    delay 10ms
+}
+
+delay 500ms
+
+# Very long durations
+parallel {
+    sine NOTE_C4 5000ms
+    square NOTE_E4 4500ms
+    sawtooth NOTE_G4 4000ms
+}
+
+delay 200ms
+
+# High repeat counts
+repeat 50 {
+    sine NOTE_A4 20ms
+    delay 30ms
+}
+
+delay 300ms
+
+# Multiple nested structures
+repeat 3 {
+    parallel {
+        loop 10 {
+            sine 1000 50ms
+            delay 25ms
+        }
+        repeat 5 {
+            square 2000 100ms
+            delay 50ms
+        }
+        loop 15 {
+            noise 30ms
+            delay 20ms
+        }
+    }
+    delay 200ms
+}
+
+delay 400ms
+
+# Scientific notation-like frequencies
+sine 1.5e3 200ms     # 1500 Hz
+square 2.2e3 200ms   # 2200 Hz
+sawtooth 0.5e3 200ms # 500 Hz
+
+delay 300ms
+
+# Edge case: single commands
+noise 1000ms
+delay 2000ms
+tone NOTE_C8 100ms

@@ -1,0 +1,16 @@
+# Demo 1: Basic Waveforms
+# Shows sine, square, and sawtooth waves with different frequencies
+
+sine NOTE_C4 500ms
+delay 100ms
+square NOTE_C4 500ms
+delay 100ms
+sawtooth NOTE_C4 500ms
+delay 200ms
+
+# Different frequencies
+sine 440 300ms
+delay 50ms
+square 880 300ms
+delay 50ms
+sawtooth 220 300ms

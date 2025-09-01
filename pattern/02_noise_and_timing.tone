@@ -1,0 +1,25 @@
+# Demo 2: Noise Generation and Timing
+# Shows noise generation with various durations and timing patterns
+
+# Short noise bursts
+noise 100ms
+delay 50ms
+noise 200ms
+delay 100ms
+noise 50ms
+delay 300ms
+
+# Noise with tones
+sine NOTE_A4 200ms
+noise 100ms
+sine NOTE_C5 200ms
+noise 150ms
+sine NOTE_E5 200ms
+
+# Varying delays
+delay 500ms
+noise 300ms
+delay 200ms
+noise 100ms
+delay 800ms
+noise 250ms

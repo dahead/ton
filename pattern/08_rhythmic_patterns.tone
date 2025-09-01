@@ -1,0 +1,77 @@
+# Demo 8: Rhythmic Patterns and Percussion
+# Shows rhythmic patterns using noise and short tones
+
+# Basic drum-like pattern
+repeat 4 {
+    noise 50ms      # Kick
+    delay 200ms
+    noise 30ms      # Snare
+    delay 150ms
+    noise 20ms      # Hi-hat
+    delay 100ms
+    noise 30ms      # Snare
+    delay 250ms
+}
+
+delay 500ms
+
+# Polyrhythm with parallel execution
+parallel {
+    # 4/4 pattern
+    loop 8 {
+        square 60 80ms    # Bass drum simulation
+        delay 420ms
+    }
+    
+    # Triplet pattern
+    loop 12 {
+        noise 25ms        # Hi-hat simulation
+        delay 230ms
+    }
+}
+
+delay 400ms
+
+# Complex rhythmic structure
+repeat 2 {
+    # Main beat
+    loop 4 {
+        sawtooth 80 60ms
+        delay 140ms
+        noise 40ms
+        delay 160ms
+        sawtooth 80 60ms
+        delay 240ms
+    }
+    
+    # Off-beat accents
+    delay 100ms
+    loop 6 {
+        square 120 40ms
+        delay 300ms
+    }
+}
+
+delay 300ms
+
+# Accelerando pattern
+loop 10 {
+    noise 30ms
+    delay 400ms
+}
+loop 10 {
+    noise 30ms
+    delay 300ms
+}
+loop 10 {
+    noise 30ms
+    delay 200ms
+}
+loop 10 {
+    noise 30ms
+    delay 100ms
+}
+loop 10 {
+    noise 30ms
+    delay 50ms
+}

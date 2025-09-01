@@ -1,0 +1,66 @@
+# Demo 6: Complex Musical Composition
+# Combines multiple features in a sophisticated musical piece
+
+# Introduction with parallel harmony
+parallel {
+    sine NOTE_C4 2000ms
+    sine NOTE_E4 2000ms
+    square NOTE_G4 2000ms
+}
+
+delay 500ms
+
+# Main theme with loops and variations
+repeat 2 {
+    # Melody line
+    loop 2 {
+        tone NOTE_G4 200ms
+        tone NOTE_A4 200ms
+        tone NOTE_B4 300ms
+        tone NOTE_C5 200ms
+        delay 100ms
+    }
+    
+    # Bass line with different wave
+    loop 4 {
+        square NOTE_C3 400ms
+        sawtooth NOTE_G3 400ms
+    }
+    
+    delay 300ms
+}
+
+# Bridge section with parallel and noise
+parallel {
+    repeat 3 {
+        sawtooth NOTE_F4 300ms
+        delay 200ms
+    }
+    noise 1500ms
+}
+
+delay 400ms
+
+# Finale with complex nested structures
+parallel {
+    # Harmony
+    loop 8 {
+        sine NOTE_C4 250ms
+        sine NOTE_E4 250ms
+    }
+    
+    # Melody
+    repeat 4 {
+        tone NOTE_G5 200ms
+        tone NOTE_F5 200ms
+        tone NOTE_E5 200ms
+        tone NOTE_D5 200ms
+        delay 200ms
+    }
+    
+    # Percussion-like sounds
+    loop 16 {
+        noise 100ms
+        delay 150ms
+    }
+}

@@ -1,0 +1,36 @@
+# Demo 3: Loops and Repeats
+# Shows loop/repeat functionality with different counts and nested structures
+
+# Simple loop
+loop 3 {
+    sine NOTE_C4 200ms
+    delay 100ms
+}
+
+delay 500ms
+
+# Repeat with different content
+repeat 4 {
+    square NOTE_G4 150ms
+    delay 50ms
+    noise 100ms
+    delay 100ms
+}
+
+delay 300ms
+
+# Nested loops
+repeat 2 {
+    loop 3 {
+        sawtooth NOTE_E4 100ms
+        delay 50ms
+    }
+    delay 200ms
+}
+
+# Complex pattern with loops
+loop 5 {
+    sine NOTE_A4 100ms
+    square NOTE_C5 100ms
+    delay 150ms
+}
