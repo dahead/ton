@@ -1,0 +1,89 @@
+# Demo 12: Fight Fire with Fire by Metallica
+# Main riff from the iconic thrash metal song
+# Tuned in E standard, using the main opening riff pattern
+
+# Opening riff - Fast aggressive thrash pattern
+# Main riff (repeated throughout the song)
+tone NOTE_E2 150ms
+tone NOTE_E2 150ms  
+tone NOTE_G2 150ms
+tone NOTE_E2 150ms
+tone NOTE_E2 150ms
+tone NOTE_F2 150ms
+tone NOTE_E2 150ms
+
+delay 100ms
+
+tone NOTE_E2 150ms
+tone NOTE_E2 150ms
+tone NOTE_G2 150ms  
+tone NOTE_E2 150ms
+tone NOTE_E2 150ms
+tone NOTE_FS2 150ms
+tone NOTE_E2 150ms
+
+delay 100ms
+
+# Second part of the riff
+tone NOTE_E2 150ms
+tone NOTE_G2 150ms
+tone NOTE_A2 150ms
+tone NOTE_G2 150ms
+tone NOTE_E2 150ms
+tone NOTE_E2 150ms
+
+delay 100ms
+
+tone NOTE_E2 150ms
+tone NOTE_G2 150ms
+tone NOTE_AS2 150ms
+tone NOTE_G2 150ms
+tone NOTE_E2 150ms
+tone NOTE_E2 150ms
+
+delay 200ms
+
+# Repeat the main riff pattern
+tone NOTE_E2 150ms
+tone NOTE_E2 150ms  
+tone NOTE_G2 150ms
+tone NOTE_E2 150ms
+tone NOTE_E2 150ms
+tone NOTE_F2 150ms
+tone NOTE_E2 150ms
+
+delay 100ms
+
+tone NOTE_E2 150ms
+tone NOTE_E2 150ms
+tone NOTE_G2 150ms  
+tone NOTE_E2 150ms
+tone NOTE_E2 150ms
+tone NOTE_FS2 150ms
+tone NOTE_E2 150ms
+
+delay 100ms
+
+# Power chord progression
+tone NOTE_E2 300ms
+tone NOTE_G2 300ms
+tone NOTE_A2 300ms
+tone NOTE_E2 300ms
+
+delay 100ms
+
+tone NOTE_E2 300ms
+tone NOTE_G2 300ms
+tone NOTE_AS2 300ms
+tone NOTE_E2 300ms
+
+delay 200ms
+
+# Final aggressive ending
+tone NOTE_E2 100ms
+tone NOTE_E2 100ms
+tone NOTE_E2 100ms
+tone NOTE_G2 200ms
+tone NOTE_E2 400ms
+
+delay 300ms

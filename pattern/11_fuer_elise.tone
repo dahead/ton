@@ -1,0 +1,105 @@
+# Demo 11: Für Elise by Ludwig van Beethoven
+# Famous opening melody of Für Elise (Bagatelle No. 25 in A minor)
+
+# Opening theme - the iconic melody
+tone NOTE_E5 400ms
+tone NOTE_DS5 400ms
+tone NOTE_E5 400ms
+tone NOTE_DS5 400ms
+tone NOTE_E5 400ms
+tone NOTE_B4 400ms
+tone NOTE_D5 400ms
+tone NOTE_C5 400ms
+tone NOTE_A4 800ms
+
+delay 200ms
+
+tone NOTE_C4 400ms
+tone NOTE_E4 400ms
+tone NOTE_A4 400ms
+tone NOTE_B4 800ms
+
+delay 200ms
+
+tone NOTE_E4 400ms
+tone NOTE_GS4 400ms
+tone NOTE_B4 400ms
+tone NOTE_C5 800ms
+
+delay 200ms
+
+tone NOTE_E4 400ms
+tone NOTE_E5 400ms
+tone NOTE_DS5 400ms
+tone NOTE_E5 400ms
+tone NOTE_DS5 400ms
+tone NOTE_E5 400ms
+tone NOTE_B4 400ms
+tone NOTE_D5 400ms
+tone NOTE_C5 400ms
+tone NOTE_A4 800ms
+
+delay 200ms
+
+tone NOTE_C4 400ms
+tone NOTE_E4 400ms
+tone NOTE_A4 400ms
+tone NOTE_B4 800ms
+
+delay 200ms
+
+tone NOTE_E4 400ms
+tone NOTE_C5 400ms
+tone NOTE_B4 400ms
+tone NOTE_A4 800ms
+
+delay 400ms
+
+# Second part of the opening theme
+tone NOTE_B4 400ms
+tone NOTE_C5 400ms
+tone NOTE_D5 400ms
+tone NOTE_E5 800ms
+
+delay 200ms
+
+tone NOTE_G4 400ms
+tone NOTE_F5 400ms
+tone NOTE_E5 400ms
+tone NOTE_D5 800ms
+
+delay 200ms
+
+tone NOTE_F4 400ms
+tone NOTE_E5 400ms
+tone NOTE_D5 400ms
+tone NOTE_C5 800ms
+
+delay 200ms
+
+tone NOTE_E4 400ms
+tone NOTE_E5 400ms
+tone NOTE_DS5 400ms
+tone NOTE_E5 400ms
+tone NOTE_DS5 400ms
+tone NOTE_E5 400ms
+tone NOTE_B4 400ms
+tone NOTE_D5 400ms
+tone NOTE_C5 400ms
+tone NOTE_A4 800ms
+
+delay 200ms
+
+tone NOTE_C4 400ms
+tone NOTE_E4 400ms
+tone NOTE_A4 400ms
+tone NOTE_B4 800ms
+
+delay 200ms
+
+tone NOTE_E4 400ms
+tone NOTE_C5 400ms
+tone NOTE_B4 400ms
+tone NOTE_A4 1200ms
+
+delay 400ms

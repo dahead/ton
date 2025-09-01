@@ -1,0 +1,115 @@
+# Demo 22: Techno Pulse
+# Electronic dance music with driving rhythm
+# Four-on-the-floor beat with synthesizer patterns
+
+# Opening kick pattern - steady four-on-the-floor
+tone NOTE_C2 150ms
+delay 100ms
+tone NOTE_C2 150ms
+delay 100ms
+tone NOTE_C2 150ms
+delay 100ms
+tone NOTE_C2 150ms
+delay 100ms
+
+# Add bass synth line
+tone NOTE_C3 200ms
+tone NOTE_C3 200ms
+delay 50ms
+tone NOTE_F3 200ms
+tone NOTE_F3 200ms
+delay 50ms
+tone NOTE_G3 200ms
+tone NOTE_G3 200ms
+delay 100ms
+
+# Kick continues with synth melody
+tone NOTE_C2 150ms
+delay 100ms
+tone NOTE_C2 150ms
+tone NOTE_A3 200ms
+delay 50ms
+tone NOTE_C2 150ms
+tone NOTE_AS3 200ms
+delay 50ms
+tone NOTE_C2 150ms
+tone NOTE_C4 200ms
+delay 100ms
+
+# Build electronic sequence
+tone NOTE_C4 100ms
+tone NOTE_D4 100ms
+tone NOTE_E4 100ms
+tone NOTE_F4 100ms
+tone NOTE_G4 100ms
+tone NOTE_A4 100ms
+tone NOTE_AS4 100ms
+tone NOTE_C5 100ms
+
+delay 50ms
+
+# Continue with rhythm and bass
+tone NOTE_C2 150ms
+tone NOTE_F2 200ms
+delay 50ms
+tone NOTE_C2 150ms
+tone NOTE_G2 200ms
+delay 50ms
+tone NOTE_C2 150ms
+tone NOTE_AS2 200ms
+delay 50ms
+tone NOTE_C2 150ms
+delay 100ms
+
+# High-energy synth lead
+tone NOTE_C5 150ms
+tone NOTE_AS4 150ms
+tone NOTE_A4 150ms
+tone NOTE_G4 150ms
+tone NOTE_F4 200ms
+tone NOTE_E4 200ms
+tone NOTE_D4 200ms
+tone NOTE_C4 200ms
+
+delay 100ms
+
+# Techno breakdown section
+tone NOTE_C2 200ms
+delay 50ms
+tone NOTE_C2 100ms
+delay 50ms
+tone NOTE_C2 200ms
+delay 50ms
+tone NOTE_C2 100ms
+delay 50ms
+
+# Arpeggiated synth pattern
+tone NOTE_C3 100ms
+tone NOTE_E3 100ms
+tone NOTE_G3 100ms
+tone NOTE_C4 100ms
+tone NOTE_E4 100ms
+tone NOTE_G4 100ms
+tone NOTE_C5 100ms
+tone NOTE_G4 100ms
+tone NOTE_E4 100ms
+tone NOTE_C4 100ms
+tone NOTE_G3 100ms
+tone NOTE_E3 100ms
+
+delay 100ms
+
+# Final driving section
+tone NOTE_C2 150ms
+tone NOTE_C4 200ms
+delay 50ms
+tone NOTE_C2 150ms
+tone NOTE_AS3 200ms
+delay 50ms
+tone NOTE_C2 150ms
+tone NOTE_A3 200ms
+delay 50ms
+tone NOTE_C2 150ms
+tone NOTE_G3 200ms
+
+delay 200ms

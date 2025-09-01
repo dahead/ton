@@ -1,0 +1,102 @@
+# Demo 20: Moonlight Sonata by Ludwig van Beethoven
+# Piano Sonata No. 14 in C-sharp minor, Op. 27, No. 2
+# First movement - Adagio sostenuto, one of the most beloved piano pieces
+
+# Opening - mysterious and contemplative
+tone NOTE_GS4 800ms
+tone NOTE_CS4 400ms
+tone NOTE_DS4 400ms
+tone NOTE_E4 800ms
+tone NOTE_GS4 800ms
+
+delay 300ms
+
+tone NOTE_FS4 600ms
+tone NOTE_DS4 600ms
+tone NOTE_E4 400ms
+tone NOTE_FS4 400ms
+tone NOTE_GS4 1200ms
+
+delay 400ms
+
+# Second phrase - flowing and melancholic
+tone NOTE_GS4 600ms
+tone NOTE_A4 600ms
+tone NOTE_B4 400ms
+tone NOTE_CS5 400ms
+tone NOTE_B4 800ms
+
+delay 200ms
+
+tone NOTE_A4 600ms
+tone NOTE_GS4 600ms
+tone NOTE_FS4 400ms
+tone NOTE_E4 400ms
+tone NOTE_DS4 800ms
+
+delay 300ms
+
+# Development - building emotion
+tone NOTE_E4 400ms
+tone NOTE_FS4 400ms
+tone NOTE_GS4 400ms
+tone NOTE_A4 400ms
+tone NOTE_B4 600ms
+tone NOTE_A4 600ms
+
+delay 200ms
+
+tone NOTE_GS4 400ms
+tone NOTE_FS4 400ms
+tone NOTE_E4 400ms
+tone NOTE_DS4 400ms
+tone NOTE_CS4 800ms
+
+delay 250ms
+
+# Climactic section
+tone NOTE_DS4 600ms
+tone NOTE_E4 600ms
+tone NOTE_FS4 600ms
+tone NOTE_GS4 600ms
+tone NOTE_A4 800ms
+
+delay 200ms
+
+tone NOTE_B4 400ms
+tone NOTE_CS5 400ms
+tone NOTE_DS5 400ms
+tone NOTE_E5 400ms
+tone NOTE_DS5 600ms
+tone NOTE_CS5 600ms
+
+delay 250ms
+
+# Return to opening theme - varied
+tone NOTE_GS4 800ms
+tone NOTE_CS4 400ms
+tone NOTE_DS4 400ms
+tone NOTE_E4 800ms
+tone NOTE_FS4 600ms
+
+delay 200ms
+
+tone NOTE_GS4 400ms
+tone NOTE_A4 400ms
+tone NOTE_B4 400ms
+tone NOTE_A4 400ms
+tone NOTE_GS4 600ms
+tone NOTE_FS4 600ms
+
+delay 300ms
+
+# Gentle conclusion
+tone NOTE_E4 600ms
+tone NOTE_DS4 600ms
+tone NOTE_CS4 400ms
+tone NOTE_B3 400ms
+tone NOTE_A3 600ms
+tone NOTE_GS3 800ms
+tone NOTE_CS4 1200ms
+
+delay 500ms

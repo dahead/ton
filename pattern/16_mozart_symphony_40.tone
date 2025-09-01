@@ -1,0 +1,94 @@
+# Demo 16: Symphony No. 40 in G minor by Wolfgang Amadeus Mozart
+# K. 550, first movement - Molto Allegro
+# One of Mozart's most dramatic and recognizable symphonies
+
+# Opening motif - the famous three-note pattern
+tone NOTE_D5 200ms
+tone NOTE_D5 200ms
+tone NOTE_D5 200ms
+tone NOTE_AS4 600ms
+
+delay 100ms
+
+tone NOTE_D5 200ms
+tone NOTE_D5 200ms
+tone NOTE_D5 200ms
+tone NOTE_A4 600ms
+
+delay 150ms
+
+# Second phrase of the opening
+tone NOTE_D5 200ms
+tone NOTE_D5 200ms
+tone NOTE_D5 200ms
+tone NOTE_AS4 400ms
+tone NOTE_C5 200ms
+tone NOTE_AS4 200ms
+tone NOTE_A4 400ms
+
+delay 200ms
+
+# Development of the motif
+tone NOTE_F4 200ms
+tone NOTE_F4 200ms
+tone NOTE_F4 200ms
+tone NOTE_D4 600ms
+
+delay 100ms
+
+tone NOTE_F4 200ms
+tone NOTE_F4 200ms
+tone NOTE_F4 200ms
+tone NOTE_C4 600ms
+
+delay 150ms
+
+# Rising sequence
+tone NOTE_G4 200ms
+tone NOTE_A4 200ms
+tone NOTE_AS4 200ms
+tone NOTE_C5 200ms
+tone NOTE_D5 400ms
+tone NOTE_AS4 400ms
+
+delay 100ms
+
+tone NOTE_A4 200ms
+tone NOTE_B4 200ms
+tone NOTE_C5 200ms
+tone NOTE_D5 200ms
+tone NOTE_E5 400ms
+tone NOTE_C5 400ms
+
+delay 200ms
+
+# Return to main motif with variation
+tone NOTE_D5 200ms
+tone NOTE_D5 200ms
+tone NOTE_D5 200ms
+tone NOTE_AS4 400ms
+tone NOTE_F5 200ms
+tone NOTE_D5 200ms
+tone NOTE_AS4 400ms
+
+delay 150ms
+
+# Dramatic conclusion
+tone NOTE_G4 300ms
+tone NOTE_A4 300ms
+tone NOTE_AS4 300ms
+tone NOTE_C5 300ms
+tone NOTE_D5 600ms
+
+delay 100ms
+
+tone NOTE_G5 200ms
+tone NOTE_F5 200ms
+tone NOTE_E5 200ms
+tone NOTE_D5 200ms
+tone NOTE_C5 200ms
+tone NOTE_AS4 200ms
+tone NOTE_A4 200ms
+tone NOTE_G4 600ms
+
+delay 300ms

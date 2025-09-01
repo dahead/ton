@@ -1,0 +1,105 @@
+# Demo 18: Symphony No. 5 in C minor by Ludwig van Beethoven
+# Op. 67 - "Fate Symphony"
+# The most famous opening in classical music history
+
+# Opening motif - "Fate knocking at the door"
+tone NOTE_G4 200ms
+tone NOTE_G4 200ms
+tone NOTE_G4 200ms
+tone NOTE_E4 800ms
+
+delay 150ms
+
+tone NOTE_F4 200ms
+tone NOTE_F4 200ms
+tone NOTE_F4 200ms
+tone NOTE_D4 800ms
+
+delay 200ms
+
+# Repeat of the opening motif
+tone NOTE_G4 200ms
+tone NOTE_G4 200ms
+tone NOTE_G4 200ms
+tone NOTE_E4 800ms
+
+delay 150ms
+
+tone NOTE_F4 200ms
+tone NOTE_F4 200ms
+tone NOTE_F4 200ms
+tone NOTE_D4 800ms
+
+delay 250ms
+
+# Development of the motif - rising sequence
+tone NOTE_G4 200ms
+tone NOTE_G4 200ms
+tone NOTE_G4 200ms
+tone NOTE_E4 400ms
+tone NOTE_G4 400ms
+tone NOTE_C5 800ms
+
+delay 150ms
+
+tone NOTE_AS4 200ms
+tone NOTE_AS4 200ms
+tone NOTE_AS4 200ms
+tone NOTE_G4 400ms
+tone NOTE_AS4 400ms
+tone NOTE_E5 800ms
+
+delay 200ms
+
+# Heroic theme emergence
+tone NOTE_C5 300ms
+tone NOTE_D5 300ms
+tone NOTE_E5 300ms
+tone NOTE_F5 300ms
+tone NOTE_G5 600ms
+tone NOTE_E5 600ms
+
+delay 100ms
+
+tone NOTE_F5 300ms
+tone NOTE_D5 300ms
+tone NOTE_E5 300ms
+tone NOTE_C5 300ms
+tone NOTE_D5 600ms
+tone NOTE_G4 600ms
+
+delay 200ms
+
+# Return to fate motif with variations
+tone NOTE_G4 150ms
+tone NOTE_G4 150ms
+tone NOTE_G4 150ms
+tone NOTE_E4 600ms
+tone NOTE_C5 200ms
+tone NOTE_AS4 200ms
+tone NOTE_A4 200ms
+tone NOTE_G4 400ms
+
+delay 150ms
+
+# Building to climax
+tone NOTE_C5 200ms
+tone NOTE_C5 200ms
+tone NOTE_C5 200ms
+tone NOTE_G4 400ms
+tone NOTE_E5 300ms
+tone NOTE_D5 300ms
+tone NOTE_C5 300ms
+tone NOTE_AS4 300ms
+tone NOTE_A4 300ms
+tone NOTE_G4 600ms
+
+delay 250ms
+
+# Final dramatic statement
+tone NOTE_G4 200ms
+tone NOTE_G4 200ms
+tone NOTE_G4 200ms
+tone NOTE_C5 1200ms
+
+delay 400ms

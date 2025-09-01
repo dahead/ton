@@ -1,0 +1,106 @@
+# Demo 15: Turkish March by Wolfgang Amadeus Mozart
+# Piano Sonata No. 11 in A major, K. 331, 3rd movement
+# Rondo Alla Turca - one of Mozart's most popular pieces
+
+# Opening theme - playful and rhythmic
+tone NOTE_B4 200ms
+tone NOTE_A4 200ms
+tone NOTE_GS4 200ms
+tone NOTE_A4 400ms
+
+delay 100ms
+
+tone NOTE_C5 200ms
+tone NOTE_B4 200ms
+tone NOTE_A4 200ms
+tone NOTE_B4 400ms
+
+delay 100ms
+
+tone NOTE_E5 200ms
+tone NOTE_DS5 200ms
+tone NOTE_E5 200ms
+tone NOTE_DS5 200ms
+tone NOTE_E5 200ms
+tone NOTE_B4 200ms
+tone NOTE_D5 200ms
+tone NOTE_C5 200ms
+tone NOTE_A4 400ms
+
+delay 200ms
+
+# Repeat of opening theme
+tone NOTE_B4 200ms
+tone NOTE_A4 200ms
+tone NOTE_GS4 200ms
+tone NOTE_A4 400ms
+
+delay 100ms
+
+tone NOTE_C5 200ms
+tone NOTE_B4 200ms
+tone NOTE_A4 200ms
+tone NOTE_B4 400ms
+
+delay 100ms
+
+tone NOTE_E5 200ms
+tone NOTE_DS5 200ms
+tone NOTE_E5 200ms
+tone NOTE_DS5 200ms
+tone NOTE_E5 200ms
+tone NOTE_B4 200ms
+tone NOTE_D5 200ms
+tone NOTE_C5 200ms
+tone NOTE_A4 400ms
+
+delay 200ms
+
+# Middle section - more elaborate
+tone NOTE_E4 150ms
+tone NOTE_A4 150ms
+tone NOTE_C5 150ms
+tone NOTE_E5 150ms
+tone NOTE_A5 300ms
+
+delay 100ms
+
+tone NOTE_GS5 150ms
+tone NOTE_A5 150ms
+tone NOTE_B5 150ms
+tone NOTE_A5 150ms
+tone NOTE_GS5 150ms
+tone NOTE_A5 150ms
+tone NOTE_E5 300ms
+
+delay 150ms
+
+# Turkish-style ornamental passage
+tone NOTE_A4 100ms
+tone NOTE_B4 100ms
+tone NOTE_C5 100ms
+tone NOTE_D5 100ms
+tone NOTE_E5 100ms
+tone NOTE_F5 100ms
+tone NOTE_E5 100ms
+tone NOTE_D5 100ms
+tone NOTE_C5 100ms
+tone NOTE_B4 100ms
+tone NOTE_A4 300ms
+
+delay 200ms
+
+# Final return to main theme
+tone NOTE_B4 200ms
+tone NOTE_A4 200ms
+tone NOTE_GS4 200ms
+tone NOTE_A4 400ms
+
+delay 100ms
+
+tone NOTE_E5 200ms
+tone NOTE_DS5 200ms
+tone NOTE_E5 200ms
+tone NOTE_A4 600ms
+
+delay 300ms
