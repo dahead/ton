@@ -1,7 +1,6 @@
 package main
 
 import (
-	"encoding/json"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -10,6 +9,7 @@ import (
 	"time"
 
 	"github.com/hajimehoshi/oto/v2"
+	"github.com/spf13/viper"
 )
 
 const (
@@ -139,9 +139,9 @@ const (
 )
 
 type Config struct {
-	BasePatternDir string `json:"base_pattern_dir"`
-	Repeat         bool   `json:"repeat"`
-	Sort           string `json:"sort"`
+	BasePatternDir string `json:"base_pattern_dir" mapstructure:"base_pattern_dir"`
+	Repeat         bool   `json:"repeat" mapstructure:"repeat"`
+	Sort           string `json:"sort" mapstructure:"sort"`
 }
 
 type Command struct {
@@ -192,7 +192,7 @@ func main() {
 }
 
 func defaultBehavior() {
-	config, err := loadConfig("./config/ton/config.json")
+	config, err := loadConfig()
 	if err != nil {
 		printHelp()
 		return
@@ -257,7 +257,7 @@ func playPattern(pattern string) {
 }
 
 func playWithConfig(configPath string) {
-	config, err := loadConfig(configPath)
+	config, err := loadConfigFromPath(configPath)
 	if err != nil {
 		fmt.Printf("Error loading config: %v\n", err)
 		return
@@ -315,16 +315,66 @@ func playTestSounds() {
 	fmt.Println("Test sounds complete.")
 }
 
-func loadConfig(configPath string) (*Config, error) {
-	file, err := os.Open(configPath)
+func loadConfig() (*Config, error) {
+	viper.SetConfigName("config")
+	viper.SetConfigType("json")
+
+	// Add ~/.config/ton directory to search path
+	homeDir, err := os.UserHomeDir()
 	if err != nil {
-		return nil, err
+		return nil, fmt.Errorf("unable to get home directory: %w", err)
 	}
-	defer file.Close()
+	viper.AddConfigPath(filepath.Join(homeDir, ".config", "ton"))
+
+	// Set default values
+	viper.SetDefault("base_pattern_dir", "./pattern")
+	viper.SetDefault("repeat", false)
+	viper.SetDefault("sort", "no")
+
+	// Enable environment variable support with TON_ prefix
+	viper.SetEnvPrefix("TON")
+	viper.AutomaticEnv()
+
+	// Map config keys to environment variables
+	viper.BindEnv("base_pattern_dir", "TON_BASE_PATTERN_DIR")
+	viper.BindEnv("repeat", "TON_REPEAT")
+	viper.BindEnv("sort", "TON_SORT")
+
+	// Read configuration
+	if err := viper.ReadInConfig(); err != nil {
+		if _, ok := err.(viper.ConfigFileNotFoundError); ok {
+			// Config file not found; using defaults and env vars
+			fmt.Println("Config file not found, using defaults and environment variables")
+		} else {
+			return nil, fmt.Errorf("error reading config file: %w", err)
+		}
+	}
 
 	var config Config
-	if err := json.NewDecoder(file).Decode(&config); err != nil {
-		return nil, err
+	if err := viper.Unmarshal(&config); err != nil {
+		return nil, fmt.Errorf("error unmarshaling config: %w", err)
+	}
+
+	return &config, nil
+}
+
+func loadConfigFromPath(configPath string) (*Config, error) {
+	v := viper.New()
+	v.SetConfigFile(configPath)
+
+	// Set default values
+	v.SetDefault("base_pattern_dir", "./pattern")
+	v.SetDefault("repeat", false)
+	v.SetDefault("sort", "no")
+
+	// Read configuration
+	if err := v.ReadInConfig(); err != nil {
+		return nil, fmt.Errorf("error reading config file %s: %w", configPath, err)
+	}
+
+	var config Config
+	if err := v.Unmarshal(&config); err != nil {
+		return nil, fmt.Errorf("error unmarshaling config: %w", err)
 	}
 
 	return &config, nil
@@ -360,7 +410,7 @@ func printHelp() {
 	fmt.Println("ton - Tone Generation Tool")
 	fmt.Println()
 	fmt.Println("Usage:")
-	fmt.Println("  ton                              - Play tones from default config (./config/ton/config.json)")
+	fmt.Println("  ton                              - Play tones from default config (~/.config/ton/config.json)")
 	fmt.Println("  ton --play /path/to/file         - Play a specific tone file")
 	fmt.Println("  ton --play \"tone pattern here\"  - Play a tone pattern string")
 	fmt.Println("  ton --config /path/to/config     - Use specific config file")
@@ -378,6 +428,11 @@ func printHelp() {
 	fmt.Println("    \"repeat\": false,")
 	fmt.Println("    \"sort\": \"no\"")
 	fmt.Println("  }")
+	fmt.Println()
+	fmt.Println("Environment variables (with TON_ prefix):")
+	fmt.Println("  TON_BASE_PATTERN_DIR - Override base pattern directory")
+	fmt.Println("  TON_REPEAT           - Override repeat setting (true/false)")
+	fmt.Println("  TON_SORT             - Override sort setting (asc/desc/no)")
 	fmt.Println()
 	fmt.Println("Tone patterns can be separated with ';' or line breaks.")
 }
